@@ -103,6 +103,26 @@
 
 组合才是常见做法：Agent 内部按任务卡行动，外部用评测集和断言判断“是否完成、是否越界”，剩下的质量判断交给人。第 19 课会把“外层校验”做成可重复运行的评测。
 
+## 出处与适用边界（2026-11-27 核对）
+
+上面这套“目标 / 范围 / 完成条件 / 约束 / 失败兜底”**不是任何单一标准里的五段式**，是本课程为了便于检查而做的教学合并。五个要素各有成熟出处：
+
+| 本课要素 | 对应来源 |
+| --- | --- |
+| 完成条件必须可判定 | 需求工程的可验证性（ISO/IEC/IEEE 29148）；敏捷的 Definition of Done（[Scrum Guide](https://www.scrum.org/resources/what-definition-done)）与验收标准（[GOV.UK](https://technology.blog.gov.uk/2015/03/04/creating-better-acceptance-criteria-for-user-stories/)：“告诉开发者何时停止”） |
+| 范围与能力边界 | 最小权限、安全默认拒绝：[Saltzer & Schroeder 1975](https://doi.org/10.1109/PROC.1975.9939)；[OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) 要求最小权限、最小功能、最小自主性 |
+| 约束与停止条件 | [Anthropic：Building effective agents](https://www.anthropic.com/research/building-effective-agents)：清晰的成功标准、停止条件（如最大迭代次数）、沙箱与护栏 |
+| 失败兜底与人工介入 | OpenAI Agents 的[护栏与人工审查](https://developers.openai.com/zh-Hans/api/docs/guides/agents/guardrails-approvals)：自动校验 + 人工审批共同决定运行是否继续；安全默认拒绝 |
+| 目标（交付物） | 需求规格中的功能目标 / 非功能要求 / 约束三分（ISO/IEC/IEEE 29148） |
+
+三条适用边界，避免把这个框架当成行业标准：
+
+1. 真实系统里这些内容**通常不写成散文任务卡**，而是分散落到工具 schema、JSON Schema 校验、护栏代码、测试断言和权限配置中；文字版任务卡主要用于人读、审计与交接。
+2. 行业对 Agent 的定义本身不统一（Anthropic 明确区分 workflow 与 agent），所以“任务说明该写成什么样”没有强制模板。
+3. 本课用它是因为便于检查，不代表别的写法不正确。判断标准看**每一项能不能被核对**，而不是它写在第几段。
+
+参考资料核对日期：2026-11-27。外部文章会更新（Anthropic 该文已注明工具生态有变化），引用时以当时版本为准。
+
 ## 带领跟练
 
 下面是一张有缺陷的任务卡，跟着找问题，先不要看答案。
